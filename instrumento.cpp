@@ -11,16 +11,21 @@ protected:
 public:
     instrumento(std::string nome) : nome_{std::move(nome)} {}
 
-    virtual float tocar(float frequencia) = 0;
+    virtual float tocar(float frequencia) const = 0;
     virtual std::string nome() const = 0;
     virtual ~instrumento() = default;
+
+    void descrever() const {
+        std::cout << "Instrumento: " << nome() << "\n";
+        std::cout << "  La4 (440Hz) soa como: " << tocar(440.0f) << " Hz\n";
+    }
 };
 
 class piano : public instrumento {
 public:
     piano() : instrumento{"Piano"} {}
 
-    float tocar(float frequencia) override {
+    float tocar(float frequencia) const override {
         return frequencia * 1.0f;
     }
 
@@ -33,7 +38,7 @@ class violao : public instrumento {
 public:
     violao() : instrumento{"Violão"} {}
 
-    float tocar(float frequencia) override {
+    float tocar(float frequencia) const override {
         return frequencia * 0.5f;
     }
 
@@ -50,8 +55,7 @@ int main() {
     instrumentos.push_back(std::make_unique<violao>());
 
     for (const auto& inst : instrumentos) {
-        std::cout << inst->nome() << ": "
-                  << inst->tocar(440.0f) << "\n";
+        inst->descrever();
     }
 
     return 0;
